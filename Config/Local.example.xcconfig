@@ -1,0 +1,5 @@
+// Copia este archivo como Config/Local.xcconfig y pon tu Team ID de Apple.
+// Lo ves en Xcode > Settings > Accounts, o en developer.apple.com > Membership.
+DEVELOPMENT_TEAM = TU_TEAM_ID
+// Si Xcode dice que el bundle ID ya está en uso, cambia el prefijo:
+// MIGA_BUNDLE_PREFIX = com.tunombre

@@ -1,0 +1,12 @@
+# Generado por XcodeGen
+Miga.xcodeproj/
+App/Watch/Info.plist
+# Ajustes locales de firma
+Config/Local.xcconfig
+# Xcode y SwiftPM
+DerivedData/
+xcuserdata/
+.build/
+.swiftpm/
+*.xcuserstate
+.DS_Store

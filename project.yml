@@ -1,0 +1,63 @@
+# Genera Miga.xcodeproj con XcodeGen: `xcodegen generate`
+name: Miga
+options:
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+  developmentLanguage: es
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+packages:
+  MigaKit:
+    path: MigaKit
+targets:
+  Miga:
+    type: application
+    platform: iOS
+    sources:
+      - App/iOS
+      - App/Shared
+    dependencies:
+      - package: MigaKit
+      - target: MigaWatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MIGA_BUNDLE_PREFIX).miga
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Miga
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+    scheme: {}
+  MigaWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - App/Watch
+      - App/Shared
+    dependencies:
+      - package: MigaKit
+    info:
+      path: App/Watch/Info.plist
+      properties:
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: $(MIGA_BUNDLE_PREFIX).miga
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MIGA_BUNDLE_PREFIX).miga.watchkitapp
+        PRODUCT_NAME: MigaWatch
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Miga
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: $(MIGA_BUNDLE_PREFIX).miga
+        INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: NO
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: YES
+    scheme: {}

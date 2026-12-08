@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  compilar:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versión de Xcode
+        run: xcodebuild -version
+      - name: Pruebas de la lógica de Miga
+        run: swift test --package-path MigaKit
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+      - name: Generar el proyecto
+        run: xcodegen generate
+      - name: Compilar app de iPhone (incluye el reloj)
+        run: xcodebuild build -quiet -project Miga.xcodeproj -scheme Miga -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+      - name: Compilar app del reloj
+        run: xcodebuild build -quiet -project Miga.xcodeproj -scheme MigaWatch -destination 'generic/platform=watchOS Simulator' CODE_SIGNING_ALLOWED=NO

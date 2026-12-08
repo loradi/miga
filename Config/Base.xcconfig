@@ -1,0 +1,4 @@
+// Ajustes compartidos. Para firmar en tus dispositivos, copia
+// Config/Local.example.xcconfig como Config/Local.xcconfig (no se sube a GitHub).
+MIGA_BUNDLE_PREFIX = com.loradi
+#include? "Local.xcconfig"
