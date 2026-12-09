@@ -30,6 +30,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(MIGA_BUNDLE_PREFIX).miga
+        PRODUCT_NAME: Miga
+        PRODUCT_MODULE_NAME: Miga
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Miga
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
@@ -54,6 +56,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(MIGA_BUNDLE_PREFIX).miga.watchkitapp
         PRODUCT_NAME: MigaWatch
+        PRODUCT_MODULE_NAME: MigaWatch
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Miga
         INFOPLIST_KEY_WKCompanionAppBundleIdentifier: $(MIGA_BUNDLE_PREFIX).miga
